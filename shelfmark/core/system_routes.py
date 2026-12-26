@@ -133,6 +133,11 @@ def register_system_routes(
         """Serve logo from built frontend assets."""
         return send_from_directory(get_frontend_dist(), "logo.png", mimetype="image/png")
 
+    @app.route("/logo-ui.png")
+    def logo_ui() -> Response:
+        """Serve the optimized 256px UI logo used by the header, hero and login page."""
+        return send_from_directory(get_frontend_dist(), "logo-ui.png", mimetype="image/png")
+
     @app.route("/favicon.ico")
     @app.route("/favico<path:_>")
     def favicon(_: Any = None) -> Response:

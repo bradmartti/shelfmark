@@ -137,8 +137,8 @@
     --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
   }
 
-  /* Midnight theme: Hermes-inspired deep navy (#000120) with indigo cards and bright
-     Hermes teal highlights across actions, settings and search modes. */
+  /* Midnight theme: Hermes-inspired deep navy (#000120) with indigo cards, bright
+     Hermes teal main highlights and lavender secondary (Direct/links) highlights. */
   [data-theme='midnight'] {
     color-scheme: dark;
     accent-color: var(--color-emerald-500);
@@ -156,9 +156,7 @@
     --scrollbar-thumb: rgba(255, 255, 255, 0.18);
     --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
 
-    /* Bright Hermes teal highlights: shared by emerald (actions / Universal search)
-       and sky (settings controls / Direct search / links) so the whole UI matches the
-       Hermes Midnight accent. */
+    /* Main highlight (actions / Universal search): bright Hermes teal */
     --color-emerald-50: #ebfcfd;
     --color-emerald-100: #cff7fa;
     --color-emerald-200: #a1eef3;
@@ -170,6 +168,23 @@
     --color-emerald-800: #156873;
     --color-emerald-900: #16555f;
     --color-emerald-950: #092e34;
+    /* Secondary highlight (links / Direct): midnight lavender */
+    --color-sky-50: #f1efff;
+    --color-sky-100: #e4dfff;
+    --color-sky-200: #cdc4ff;
+    --color-sky-300: #b1a3fb;
+    --color-sky-400: #9888f5;
+    --color-sky-500: #826fe8;
+    --color-sky-600: #6d58d9;
+    --color-sky-700: #5b46ba;
+    --color-sky-800: #4b3a96;
+    --color-sky-900: #3f3278;
+    --color-sky-950: #26204d;
+  }
+
+  /* Settings controls/links use Tailwind's sky ramp; keep them Hermes-teal in Midnight
+     while the secondary (Direct/links) ramp stays lavender. */
+  [data-theme='midnight'] [data-settings-surface] {
     --color-sky-50: #ebfcfd;
     --color-sky-100: #cff7fa;
     --color-sky-200: #a1eef3;

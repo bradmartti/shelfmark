@@ -17,7 +17,7 @@
 
   var palettes = {
     light: { bg: '#f8f8f8', fg: '#333' },
-    sepia: { bg: '#f4ecd8', fg: '#43382c' },
+    sepia: { bg: '#f7f3ec', fg: '#3a332b' },
     dark: { bg: '#121212', fg: '#fff' },
     oled: { bg: '#000000', fg: '#f2f2f2' },
   };

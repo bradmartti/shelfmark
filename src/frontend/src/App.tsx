@@ -2009,7 +2009,7 @@ function App() {
     [config?.default_language, bookLanguages],
   );
 
-  const logoUrl = withBasePath('/logo.png');
+  const logoUrl = withBasePath('/logo-ui.png');
 
   // Manual search is only allowed when the default policy permits browsing releases
   const universalDefaultMode = getUniversalDefaultPolicyMode();

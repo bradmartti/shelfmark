@@ -33,7 +33,7 @@ describe('theme preferences', () => {
 
   it('maps backgrounds and color schemes for the two light and two dark themes', () => {
     expect(getThemeBackground('light')).toBe('#f8f8f8');
-    expect(getThemeBackground('sepia')).toBe('#f4ecd8');
+    expect(getThemeBackground('sepia')).toBe('#f7f3ec');
     expect(getThemeBackground('dark')).toBe('#121212');
     expect(getThemeBackground('oled')).toBe('#000000');
     expect(getThemeColorScheme('light')).toBe('light');

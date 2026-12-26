@@ -136,22 +136,22 @@
     --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
   }
 
-  /* Sepia theme: warm, low-blue-light paper tones for comfortable reading in bright rooms. */
+  /* Sepia theme: warm ivory paper tones (subtle, not yellow) for comfortable daytime reading. */
   [data-theme='sepia'] {
     color-scheme: light;
 
-    --background-color: #f4ecd8;
-    --text-color: #43382c;
-    --heading-color: #2f251c;
-    --card-background: #fbf5e6;
-    --border-color: #d9c9ac;
-    --input-background: #fdf8ed;
-    --loading-overlay: rgba(59, 47, 35, 0.55);
-    --hover-surface: rgba(90, 70, 45, 0.06);
-    --hover-action: rgba(90, 70, 45, 0.1);
-    --hover-row: rgba(90, 70, 45, 0.08);
-    --scrollbar-thumb: rgba(90, 70, 45, 0.25);
-    --scrollbar-thumb-hover: rgba(90, 70, 45, 0.4);
+    --background-color: #f7f3ec;
+    --text-color: #3a332b;
+    --heading-color: #2b251f;
+    --card-background: #fdfbf7;
+    --border-color: #e3dbcd;
+    --input-background: #fffdf9;
+    --loading-overlay: rgba(43, 37, 31, 0.5);
+    --hover-surface: rgba(70, 55, 35, 0.06);
+    --hover-action: rgba(70, 55, 35, 0.1);
+    --hover-row: rgba(70, 55, 35, 0.08);
+    --scrollbar-thumb: rgba(70, 55, 35, 0.22);
+    --scrollbar-thumb-hover: rgba(70, 55, 35, 0.36);
   }
 
   /* Global scrollbar styling - thin, subtle, theme-aware */
@@ -805,19 +805,5 @@
       width: 1rem;
       height: 1rem;
     }
-  }
-}
-
-/* iOS Safari auto-zooms the page when a focused text field has a font-size below 16px
-   (search bar, settings fields, filters, etc.). Keep text controls at 16px on phones and
-   touch devices so opening the keyboard never zooms the layout. Unlayered so it wins over
-   compact text-* utilities on individual fields. */
-@media (max-width: 767px), (hover: none) and (pointer: coarse) {
-  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not(
-      [type='file']
-    ),
-  select,
-  textarea {
-    font-size: 16px;
   }
 }

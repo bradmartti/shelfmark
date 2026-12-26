@@ -177,12 +177,11 @@ export const Header = forwardRef<HeaderHandle, HeaderProps>(
       applyThemePreference(getStoredThemePreference());
       applyAccentPreference(getStoredAccentPreference());
 
-      // Remove preload class and inline theme-init styles now that the
-      // external CSS is loaded and React has mounted.
-      requestAnimationFrame(() => {
-        document.documentElement.classList.remove('preload');
-        document.getElementById('theme-init')?.remove();
-      });
+      // The app has mounted with the stylesheet applied, so drop the pre-paint guard now.
+      // (Not in requestAnimationFrame: throttled/hidden tabs may never run it, leaving the
+      // inline theme-init colors to override later theme switches.)
+      document.documentElement.classList.remove('preload');
+      document.getElementById('theme-init')?.remove();
     });
 
     useMountEffect(() => {

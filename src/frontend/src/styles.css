@@ -157,17 +157,17 @@
     --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
 
     /* Main highlight (actions / Universal search): bright Hermes teal */
-    --color-emerald-50: #ebfcfd;
-    --color-emerald-100: #cff7fa;
-    --color-emerald-200: #a1eef3;
-    --color-emerald-300: #6fe4ec;
-    --color-emerald-400: #45d2dd;
-    --color-emerald-500: #22b9c7;
-    --color-emerald-600: #0f9bab;
-    --color-emerald-700: #117e8c;
-    --color-emerald-800: #156873;
-    --color-emerald-900: #16555f;
-    --color-emerald-950: #092e34;
+    --color-emerald-50: #edfbfc;
+    --color-emerald-100: #d2f4f7;
+    --color-emerald-200: #a9eaee;
+    --color-emerald-300: #8ce2e8;
+    --color-emerald-400: #67c8ce;
+    --color-emerald-500: #5cc0c8;
+    --color-emerald-600: #3399a3;
+    --color-emerald-700: #2a7e87;
+    --color-emerald-800: #25666e;
+    --color-emerald-900: #22535a;
+    --color-emerald-950: #102c31;
     /* Secondary highlight (links / Direct): midnight lavender */
     --color-sky-50: #f1efff;
     --color-sky-100: #e4dfff;
@@ -185,17 +185,17 @@
   /* Settings controls/links use Tailwind's sky ramp; keep them Hermes-teal in Midnight
      while the secondary (Direct/links) ramp stays lavender. */
   [data-theme='midnight'] [data-settings-surface] {
-    --color-sky-50: #ebfcfd;
-    --color-sky-100: #cff7fa;
-    --color-sky-200: #a1eef3;
-    --color-sky-300: #6fe4ec;
-    --color-sky-400: #45d2dd;
-    --color-sky-500: #22b9c7;
-    --color-sky-600: #0f9bab;
-    --color-sky-700: #117e8c;
-    --color-sky-800: #156873;
-    --color-sky-900: #16555f;
-    --color-sky-950: #092e34;
+    --color-sky-50: #edfbfc;
+    --color-sky-100: #d2f4f7;
+    --color-sky-200: #a9eaee;
+    --color-sky-300: #8ce2e8;
+    --color-sky-400: #67c8ce;
+    --color-sky-500: #5cc0c8;
+    --color-sky-600: #3399a3;
+    --color-sky-700: #2a7e87;
+    --color-sky-800: #25666e;
+    --color-sky-900: #22535a;
+    --color-sky-950: #102c31;
   }
 
   /* Sepia theme: warm paper (slightly deeper than ivory, not yellow) for comfortable reading. */

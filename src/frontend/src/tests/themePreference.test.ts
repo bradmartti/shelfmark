@@ -11,9 +11,9 @@ import {
 } from '../utils/themePreference';
 
 describe('theme preferences', () => {
-  it('exposes the two light and two dark themes plus auto in the theme field', () => {
+  it('exposes the two light and three dark themes plus auto in the theme field', () => {
     const themeValues = THEME_FIELD.options.map((option) => option.value);
-    expect(themeValues).toEqual(['light', 'sepia', 'dark', 'oled', 'auto']);
+    expect(themeValues).toEqual(['light', 'sepia', 'dark', 'oled', 'midnight', 'auto']);
     expect(themeValues.toSorted()).toEqual([...THEME_PREFERENCES].toSorted());
     expect(THEME_PREFERENCES).toContain(DEFAULT_THEME_PREFERENCE);
   });
@@ -29,17 +29,21 @@ describe('theme preferences', () => {
     expect(resolveEffectiveTheme('dark', false)).toBe('dark');
     expect(resolveEffectiveTheme('oled', false)).toBe('oled');
     expect(resolveEffectiveTheme('oled', true)).toBe('oled');
+    expect(resolveEffectiveTheme('midnight', false)).toBe('midnight');
+    expect(resolveEffectiveTheme('midnight', true)).toBe('midnight');
   });
 
-  it('maps backgrounds and color schemes for the two light and two dark themes', () => {
+  it('maps backgrounds and color schemes for every theme', () => {
     expect(getThemeBackground('light')).toBe('#f8f8f8');
     expect(getThemeBackground('sepia')).toBe('#f1ece3');
     expect(getThemeBackground('dark')).toBe('#121212');
     expect(getThemeBackground('oled')).toBe('#000000');
+    expect(getThemeBackground('midnight')).toBe('#000120');
     expect(getThemeColorScheme('light')).toBe('light');
     expect(getThemeColorScheme('sepia')).toBe('light');
     expect(getThemeColorScheme('dark')).toBe('dark');
     expect(getThemeColorScheme('oled')).toBe('dark');
+    expect(getThemeColorScheme('midnight')).toBe('dark');
   });
 
   it('ignores unknown stored values and falls back to defaults', () => {
@@ -47,5 +51,6 @@ describe('theme preferences', () => {
     expect(normalizeThemePreference(null)).toBe(DEFAULT_THEME_PREFERENCE);
     expect(normalizeThemePreference('oled')).toBe('oled');
     expect(normalizeThemePreference('sepia')).toBe('sepia');
+    expect(normalizeThemePreference('midnight')).toBe('midnight');
   });
 });

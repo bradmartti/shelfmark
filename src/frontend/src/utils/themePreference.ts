@@ -2,18 +2,19 @@ import type { SelectFieldConfig } from '../types/settings';
 
 export const THEME_PREFERENCE_KEY = 'preferred-theme';
 
-export type ThemePreference = 'auto' | 'light' | 'sepia' | 'dark' | 'oled';
-export type EffectiveTheme = 'light' | 'sepia' | 'dark' | 'oled';
+export type ThemePreference = 'auto' | 'light' | 'sepia' | 'dark' | 'oled' | 'midnight';
+export type EffectiveTheme = 'light' | 'sepia' | 'dark' | 'oled' | 'midnight';
 
 export const DEFAULT_THEME_PREFERENCE: ThemePreference = 'auto';
 
-export const THEME_PREFERENCES = ['auto', 'light', 'sepia', 'dark', 'oled'] as const;
+export const THEME_PREFERENCES = ['auto', 'light', 'sepia', 'dark', 'oled', 'midnight'] as const;
 
 const THEME_BACKGROUNDS: Record<EffectiveTheme, string> = {
   light: '#f8f8f8',
   sepia: '#f1ece3',
   dark: '#121212',
   oled: '#000000',
+  midnight: '#000120',
 };
 
 export const THEME_FIELD: SelectFieldConfig = {
@@ -21,13 +22,14 @@ export const THEME_FIELD: SelectFieldConfig = {
   key: '_THEME',
   label: 'Theme',
   description:
-    'Choose your color scheme. Sepia is a warm paper-toned light theme; OLED uses true black for pure-black minimalism and lower power draw on OLED screens.',
+    'Choose your color scheme. Sepia is a warm paper-toned light theme; OLED uses true black for pure-black minimalism; Midnight is a deep-navy theme with teal and lavender highlights.',
   value: DEFAULT_THEME_PREFERENCE,
   options: [
     { value: 'light', label: 'Light' },
     { value: 'sepia', label: 'Sepia' },
     { value: 'dark', label: 'Dark' },
     { value: 'oled', label: 'OLED (True Black)' },
+    { value: 'midnight', label: 'Midnight' },
     { value: 'auto', label: 'Auto (System)' },
   ],
 };
@@ -54,9 +56,9 @@ export function getThemeBackground(theme: EffectiveTheme): string {
   return THEME_BACKGROUNDS[theme];
 }
 
-/** `color-scheme` only accepts light/dark; Dark and OLED are dark color schemes for form controls. */
+/** `color-scheme` only accepts light/dark; Dark, OLED and Midnight are dark color schemes. */
 export function getThemeColorScheme(theme: EffectiveTheme): 'light' | 'dark' {
-  return theme === 'dark' || theme === 'oled' ? 'dark' : 'light';
+  return theme === 'dark' || theme === 'oled' || theme === 'midnight' ? 'dark' : 'light';
 }
 
 function prefersDarkScheme(): boolean {

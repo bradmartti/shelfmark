@@ -4,7 +4,7 @@
 @source '../index.html';
 @source './**/*.{ts,tsx}';
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, [data-theme="oled"], [data-theme="oled"] *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, [data-theme="oled"], [data-theme="oled"] *, [data-theme="midnight"], [data-theme="midnight"] *));
 
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
@@ -135,6 +135,52 @@
     --hover-row: rgba(255, 255, 255, 0.07);
     --scrollbar-thumb: rgba(255, 255, 255, 0.18);
     --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
+  }
+
+  /* Midnight theme: Hermes-inspired deep navy (#000120) with indigo cards, teal main
+     highlight (emerald ramp) and lavender secondary highlight (sky ramp). */
+  [data-theme='midnight'] {
+    color-scheme: dark;
+    accent-color: var(--color-emerald-500);
+
+    --background-color: #000120;
+    --text-color: #e7e7f5;
+    --heading-color: #ffffff;
+    --card-background: #1f1f45;
+    --border-color: #30305a;
+    --input-background: #151538;
+    --loading-overlay: rgba(0, 1, 32, 0.78);
+    --hover-surface: rgba(255, 255, 255, 0.06);
+    --hover-action: rgba(255, 255, 255, 0.11);
+    --hover-row: rgba(255, 255, 255, 0.07);
+    --scrollbar-thumb: rgba(255, 255, 255, 0.18);
+    --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
+
+    /* Main highlight (actions / Universal): Hermes teal */
+    --color-emerald-50: #ecfbfc;
+    --color-emerald-100: #d3f4f6;
+    --color-emerald-200: #a9e8ec;
+    --color-emerald-300: #6fd0d6;
+    --color-emerald-400: #4bbcc6;
+    --color-emerald-500: #2fa3ae;
+    --color-emerald-600: #1f8692;
+    --color-emerald-700: #1b6d78;
+    --color-emerald-800: #1b5a64;
+    --color-emerald-900: #1a4a53;
+    --color-emerald-950: #0d2a31;
+
+    /* Secondary highlight (links / Direct): midnight lavender */
+    --color-sky-50: #f1efff;
+    --color-sky-100: #e4dfff;
+    --color-sky-200: #cdc4ff;
+    --color-sky-300: #b1a3fb;
+    --color-sky-400: #9888f5;
+    --color-sky-500: #826fe8;
+    --color-sky-600: #6d58d9;
+    --color-sky-700: #5b46ba;
+    --color-sky-800: #4b3a96;
+    --color-sky-900: #3f3278;
+    --color-sky-950: #26204d;
   }
 
   /* Sepia theme: warm paper (slightly deeper than ivory, not yellow) for comfortable reading. */

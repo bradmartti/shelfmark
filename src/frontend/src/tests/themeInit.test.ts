@@ -114,6 +114,15 @@ describe('theme-init pre-paint script', () => {
     expect(result.styleText).toContain('color:#373029');
   });
 
+  it('applies Midnight as a deep navy dark theme even when the system is light', () => {
+    const result = runThemeInit({ theme: 'midnight', prefersDark: false });
+    expect(result.attributes).toEqual({ 'data-theme': 'midnight' });
+    expect(result.colorScheme).toBe('dark');
+    expect(result.metaThemeColor).toBe('#000120');
+    expect(result.styleText).toContain('background:#000120');
+    expect(result.styleText).toContain('color:#e7e7f5');
+  });
+
   it('falls back to safe defaults for unknown stored values', () => {
     const result = runThemeInit({ theme: 'neon', prefersDark: true });
     expect(result.attributes).toEqual({ 'data-theme': 'dark' });

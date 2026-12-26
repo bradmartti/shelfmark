@@ -8,7 +8,7 @@
 
   var theme = pick(
     localStorage.getItem('preferred-theme') || 'auto',
-    ['auto', 'light', 'sepia', 'dark', 'oled'],
+    ['auto', 'light', 'sepia', 'dark', 'oled', 'midnight'],
     'auto',
   );
 
@@ -20,12 +20,13 @@
     sepia: { bg: '#f1ece3', fg: '#373029' },
     dark: { bg: '#121212', fg: '#fff' },
     oled: { bg: '#000000', fg: '#f2f2f2' },
+    midnight: { bg: '#000120', fg: '#e7e7f5' },
   };
   var colors = palettes[effective] || palettes.light;
 
   document.documentElement.setAttribute('data-theme', effective);
   document.documentElement.style.colorScheme =
-    effective === 'dark' || effective === 'oled' ? 'dark' : 'light';
+    effective === 'dark' || effective === 'oled' || effective === 'midnight' ? 'dark' : 'light';
 
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {

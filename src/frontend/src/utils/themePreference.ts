@@ -3,18 +3,19 @@ import type { SelectFieldConfig } from '../types/settings';
 export const THEME_PREFERENCE_KEY = 'preferred-theme';
 export const ACCENT_PREFERENCE_KEY = 'preferred-accent';
 
-export type ThemePreference = 'auto' | 'light' | 'dark' | 'oled';
-export type EffectiveTheme = 'light' | 'dark' | 'oled';
+export type ThemePreference = 'auto' | 'light' | 'sepia' | 'dark' | 'oled';
+export type EffectiveTheme = 'light' | 'sepia' | 'dark' | 'oled';
 export type AccentPreference = 'emerald' | 'sky' | 'violet' | 'rose' | 'teal';
 
 export const DEFAULT_THEME_PREFERENCE: ThemePreference = 'auto';
 export const DEFAULT_ACCENT_PREFERENCE: AccentPreference = 'emerald';
 
-export const THEME_PREFERENCES = ['auto', 'light', 'dark', 'oled'] as const;
+export const THEME_PREFERENCES = ['auto', 'light', 'sepia', 'dark', 'oled'] as const;
 export const ACCENT_PREFERENCES = ['emerald', 'sky', 'violet', 'rose', 'teal'] as const;
 
 const THEME_BACKGROUNDS: Record<EffectiveTheme, string> = {
   light: '#f8f8f8',
+  sepia: '#f4ecd8',
   dark: '#121212',
   oled: '#000000',
 };
@@ -24,10 +25,11 @@ export const THEME_FIELD: SelectFieldConfig = {
   key: '_THEME',
   label: 'Theme',
   description:
-    'Choose your color scheme. OLED uses true black for pure-black minimalism and lower power draw on OLED screens.',
+    'Choose your color scheme. Sepia is a warm paper-toned light theme; OLED uses true black for pure-black minimalism and lower power draw on OLED screens.',
   value: DEFAULT_THEME_PREFERENCE,
   options: [
     { value: 'light', label: 'Light' },
+    { value: 'sepia', label: 'Sepia' },
     { value: 'dark', label: 'Dark' },
     { value: 'oled', label: 'OLED (True Black)' },
     { value: 'auto', label: 'Auto (System)' },
@@ -81,7 +83,7 @@ export function getThemeBackground(theme: EffectiveTheme): string {
 
 /** `color-scheme` only accepts light/dark; OLED uses a dark color scheme for form controls. */
 export function getThemeColorScheme(theme: EffectiveTheme): 'light' | 'dark' {
-  return theme === 'light' ? 'light' : 'dark';
+  return theme === 'dark' || theme === 'oled' ? 'dark' : 'light';
 }
 
 function prefersDarkScheme(): boolean {

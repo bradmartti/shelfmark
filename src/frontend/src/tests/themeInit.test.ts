@@ -113,6 +113,15 @@ describe('theme-init pre-paint script', () => {
     expect(result.styleText).toContain('color:#f2f2f2');
   });
 
+  it('applies Sepia as a warm light theme even when the system is dark', () => {
+    const result = runThemeInit({ theme: 'sepia', accent: 'emerald', prefersDark: true });
+    expect(result.attributes).toEqual({ 'data-theme': 'sepia', 'data-accent': 'emerald' });
+    expect(result.colorScheme).toBe('light');
+    expect(result.metaThemeColor).toBe('#f4ecd8');
+    expect(result.styleText).toContain('background:#f4ecd8');
+    expect(result.styleText).toContain('color:#43382c');
+  });
+
   it('falls back to safe defaults for unknown stored values', () => {
     const result = runThemeInit({ theme: 'neon', accent: 'pink', prefersDark: true });
     expect(result.attributes).toEqual({ 'data-theme': 'dark', 'data-accent': 'emerald' });

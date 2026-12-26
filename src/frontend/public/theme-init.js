@@ -8,7 +8,7 @@
 
   var theme = pick(
     localStorage.getItem('preferred-theme') || 'auto',
-    ['auto', 'light', 'dark', 'oled'],
+    ['auto', 'light', 'sepia', 'dark', 'oled'],
     'auto',
   );
   var accent = pick(
@@ -22,6 +22,7 @@
 
   var palettes = {
     light: { bg: '#f8f8f8', fg: '#333' },
+    sepia: { bg: '#f4ecd8', fg: '#43382c' },
     dark: { bg: '#121212', fg: '#fff' },
     oled: { bg: '#000000', fg: '#f2f2f2' },
   };
@@ -29,7 +30,8 @@
 
   document.documentElement.setAttribute('data-theme', effective);
   document.documentElement.setAttribute('data-accent', accent);
-  document.documentElement.style.colorScheme = effective === 'light' ? 'light' : 'dark';
+  document.documentElement.style.colorScheme =
+    effective === 'dark' || effective === 'oled' ? 'dark' : 'light';
 
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {

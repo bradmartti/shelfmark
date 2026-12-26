@@ -17,7 +17,7 @@ import {
 describe('theme and accent preferences', () => {
   it('exposes OLED in the theme field and every accent as a select option', () => {
     const themeValues = THEME_FIELD.options.map((option) => option.value);
-    expect(themeValues).toEqual(['light', 'dark', 'oled', 'auto']);
+    expect(themeValues).toEqual(['light', 'sepia', 'dark', 'oled', 'auto']);
     expect(themeValues.toSorted()).toEqual([...THEME_PREFERENCES].toSorted());
     expect(ACCENT_FIELD.options.map((option) => option.value)).toEqual([...ACCENT_PREFERENCES]);
     expect(ACCENT_PREFERENCES).toContain(DEFAULT_ACCENT_PREFERENCE);
@@ -29,18 +29,21 @@ describe('theme and accent preferences', () => {
     expect(resolveEffectiveTheme('auto', false)).toBe('light');
   });
 
-  it('keeps explicit themes including OLED regardless of the system scheme', () => {
+  it('keeps explicit themes including Sepia and OLED regardless of the system scheme', () => {
     expect(resolveEffectiveTheme('light', true)).toBe('light');
+    expect(resolveEffectiveTheme('sepia', true)).toBe('sepia');
     expect(resolveEffectiveTheme('dark', false)).toBe('dark');
     expect(resolveEffectiveTheme('oled', false)).toBe('oled');
     expect(resolveEffectiveTheme('oled', true)).toBe('oled');
   });
 
-  it('uses a true-black background and dark color scheme for OLED', () => {
-    expect(getThemeBackground('oled')).toBe('#000000');
-    expect(getThemeBackground('dark')).toBe('#121212');
+  it('maps backgrounds and color schemes for the two light and two dark themes', () => {
     expect(getThemeBackground('light')).toBe('#f8f8f8');
+    expect(getThemeBackground('sepia')).toBe('#f4ecd8');
+    expect(getThemeBackground('dark')).toBe('#121212');
+    expect(getThemeBackground('oled')).toBe('#000000');
     expect(getThemeColorScheme('light')).toBe('light');
+    expect(getThemeColorScheme('sepia')).toBe('light');
     expect(getThemeColorScheme('dark')).toBe('dark');
     expect(getThemeColorScheme('oled')).toBe('dark');
   });

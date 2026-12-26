@@ -23,7 +23,7 @@ export const LoginPage = ({
   hideLocalAuth,
   oidcAutoRedirect,
 }: LoginPageProps) => {
-  const logoUrl = withBasePath('/logo-ui.png');
+  const logoUrl = withBasePath('/logo-256.png');
   // Navigating away cancels a logo that is still loading, and Firefox then shows
   // it as a broken image until the OIDC provider answers. Hold the auto-redirect
   // until the logo has loaded or failed; a failure must not block sign-in.

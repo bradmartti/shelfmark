@@ -173,14 +173,11 @@ export const Header = forwardRef<HeaderHandle, HeaderProps>(
     useMountEffect(() => {
       applyThemePreference(getStoredThemePreference());
 
-      // Remove preload class and inline theme-init styles after the first paint now that the
-      // external CSS is loaded and React has mounted. Keeping the guard through the first
-      // frame prevents the startup theme/transition flash (toggling `preload` off before
-      // paint lets background/color transitions animate in from the browser defaults).
-      requestAnimationFrame(() => {
-        document.documentElement.classList.remove('preload');
-        document.getElementById('theme-init')?.remove();
-      });
+      // The app has mounted with the stylesheet applied, so drop the pre-paint guard now.
+      // (Not in requestAnimationFrame: throttled/hidden tabs may never run it, leaving the
+      // inline theme-init colors to override later theme switches.)
+      document.documentElement.classList.remove('preload');
+      document.getElementById('theme-init')?.remove();
     });
 
     useMountEffect(() => {
@@ -698,15 +695,12 @@ export const Header = forwardRef<HeaderHandle, HeaderProps>(
                       className="shrink-0 cursor-pointer border-0 bg-transparent p-0 lg:hidden"
                       aria-label="Reset search"
                     >
-                      <img src={logoUrl} alt="" width={40} height={40} loading="eager" className="h-10 w-10" />
+                      <img src={logoUrl} alt="" className="h-10 w-10" />
                     </button>
                   ) : (
                     <img
                       src={logoUrl}
                       alt="Shelfmark logo"
-                      width={40}
-                      height={40}
-                      loading="eager"
                       className="h-10 w-10 shrink-0 lg:hidden"
                     />
                   ))}
@@ -725,15 +719,12 @@ export const Header = forwardRef<HeaderHandle, HeaderProps>(
                       className="hidden shrink-0 cursor-pointer border-0 bg-transparent p-0 lg:block"
                       aria-label="Reset search"
                     >
-                      <img src={logoUrl} alt="" width={48} height={48} loading="eager" className="h-12 w-12" />
+                      <img src={logoUrl} alt="" className="h-12 w-12" />
                     </button>
                   ) : (
                     <img
                       src={logoUrl}
                       alt="Shelfmark logo"
-                      width={48}
-                      height={48}
-                      loading="eager"
                       className="hidden h-12 w-12 shrink-0 lg:block"
                     />
                   ))}

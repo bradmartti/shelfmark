@@ -1,4 +1,4 @@
-// Apply theme + accent immediately before first paint to prevent flash.
+// Apply theme immediately before first paint to prevent flash.
 // This runs as a blocking script before the app bundle loads. Keep the storage keys,
 // allowed values and colors in sync with src/utils/themePreference.ts and styles.css.
 (function () {
@@ -10,11 +10,6 @@
     localStorage.getItem('preferred-theme') || 'auto',
     ['auto', 'light', 'sepia', 'dark', 'oled'],
     'auto',
-  );
-  var accent = pick(
-    localStorage.getItem('preferred-accent') || 'emerald',
-    ['emerald', 'sky', 'violet', 'rose', 'teal'],
-    'emerald',
   );
 
   var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -29,7 +24,6 @@
   var colors = palettes[effective] || palettes.light;
 
   document.documentElement.setAttribute('data-theme', effective);
-  document.documentElement.setAttribute('data-accent', accent);
   document.documentElement.style.colorScheme =
     effective === 'dark' || effective === 'oled' ? 'dark' : 'light';
 

@@ -14,11 +14,8 @@ import { getActivityBadgeState } from '../utils/activityBadge';
 import { withBasePath } from '../utils/basePath';
 import { isRecord } from '../utils/objectHelpers';
 import {
-  ACCENT_PREFERENCE_KEY,
   THEME_PREFERENCE_KEY,
-  applyAccentPreference,
   applyThemePreference,
-  getStoredAccentPreference,
   getStoredThemePreference,
 } from '../utils/themePreference';
 import { DropdownList } from './DropdownList';
@@ -175,7 +172,6 @@ export const Header = forwardRef<HeaderHandle, HeaderProps>(
 
     useMountEffect(() => {
       applyThemePreference(getStoredThemePreference());
-      applyAccentPreference(getStoredAccentPreference());
 
       // The app has mounted with the stylesheet applied, so drop the pre-paint guard now.
       // (Not in requestAnimationFrame: throttled/hidden tabs may never run it, leaving the
@@ -193,13 +189,10 @@ export const Header = forwardRef<HeaderHandle, HeaderProps>(
       };
       mq.addEventListener('change', handler);
 
-      // Keep other open tabs in sync when theme or accent changes.
+      // Keep other open tabs in sync when the theme changes.
       const onStorage = (event: StorageEvent) => {
         if (event.key === THEME_PREFERENCE_KEY || event.key === null) {
           applyThemePreference(getStoredThemePreference());
-        }
-        if (event.key === ACCENT_PREFERENCE_KEY || event.key === null) {
-          applyAccentPreference(getStoredAccentPreference());
         }
       };
       window.addEventListener('storage', onStorage);

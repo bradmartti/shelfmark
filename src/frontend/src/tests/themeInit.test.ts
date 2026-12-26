@@ -10,17 +10,12 @@ const themeInitScript = readFileSync(scriptPath, 'utf8');
 interface ThemeInitResult {
   attributes: Record<string, string>;
   colorScheme: string;
-  accentColorScheme: string;
   preload: boolean;
   metaThemeColor: string | null;
   styleText: string | null;
 }
 
-function runThemeInit(options: {
-  theme?: string;
-  accent?: string;
-  prefersDark?: boolean;
-}): ThemeInitResult {
+function runThemeInit(options: { theme?: string; prefersDark?: boolean }): ThemeInitResult {
   const attributes: Record<string, string> = {};
   const classes = new Set<string>();
   const style: Record<string, string> = {};
@@ -29,7 +24,6 @@ function runThemeInit(options: {
 
   const values = new Map<string, string>();
   if (options.theme !== undefined) values.set('preferred-theme', options.theme);
-  if (options.accent !== undefined) values.set('preferred-accent', options.accent);
 
   const documentMock = {
     documentElement: {
@@ -78,8 +72,6 @@ function runThemeInit(options: {
   return {
     attributes,
     colorScheme: typeof style.colorScheme === 'string' ? style.colorScheme : '',
-    accentColorScheme:
-      typeof style.accentColorScheme === 'string' ? style.accentColorScheme : '',
     preload: classes.has('preload'),
     metaThemeColor: meta.content,
     styleText: injectedStyles[0]?.textContent ?? null,
@@ -87,9 +79,9 @@ function runThemeInit(options: {
 }
 
 describe('theme-init pre-paint script', () => {
-  it('applies light theme and default accent for first visits', () => {
+  it('applies the light theme for first visits', () => {
     const result = runThemeInit({});
-    expect(result.attributes).toEqual({ 'data-theme': 'light', 'data-accent': 'emerald' });
+    expect(result.attributes).toEqual({ 'data-theme': 'light' });
     expect(result.colorScheme).toBe('light');
     expect(result.metaThemeColor).toBe('#f8f8f8');
     expect(result.styleText).toContain('background:#f8f8f8');
@@ -105,8 +97,8 @@ describe('theme-init pre-paint script', () => {
   });
 
   it('applies OLED as true black with a dark color scheme even when the system is light', () => {
-    const result = runThemeInit({ theme: 'oled', accent: 'violet', prefersDark: false });
-    expect(result.attributes).toEqual({ 'data-theme': 'oled', 'data-accent': 'violet' });
+    const result = runThemeInit({ theme: 'oled', prefersDark: false });
+    expect(result.attributes).toEqual({ 'data-theme': 'oled' });
     expect(result.colorScheme).toBe('dark');
     expect(result.metaThemeColor).toBe('#000000');
     expect(result.styleText).toContain('background:#000000');
@@ -114,8 +106,8 @@ describe('theme-init pre-paint script', () => {
   });
 
   it('applies Sepia as a warm light theme even when the system is dark', () => {
-    const result = runThemeInit({ theme: 'sepia', accent: 'emerald', prefersDark: true });
-    expect(result.attributes).toEqual({ 'data-theme': 'sepia', 'data-accent': 'emerald' });
+    const result = runThemeInit({ theme: 'sepia', prefersDark: true });
+    expect(result.attributes).toEqual({ 'data-theme': 'sepia' });
     expect(result.colorScheme).toBe('light');
     expect(result.metaThemeColor).toBe('#f4ecd8');
     expect(result.styleText).toContain('background:#f4ecd8');
@@ -123,8 +115,8 @@ describe('theme-init pre-paint script', () => {
   });
 
   it('falls back to safe defaults for unknown stored values', () => {
-    const result = runThemeInit({ theme: 'neon', accent: 'pink', prefersDark: true });
-    expect(result.attributes).toEqual({ 'data-theme': 'dark', 'data-accent': 'emerald' });
+    const result = runThemeInit({ theme: 'neon', prefersDark: true });
+    expect(result.attributes).toEqual({ 'data-theme': 'dark' });
     expect(result.metaThemeColor).toBe('#121212');
   });
 });

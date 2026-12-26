@@ -1,26 +1,20 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  ACCENT_FIELD,
-  ACCENT_PREFERENCES,
-  DEFAULT_ACCENT_PREFERENCE,
   DEFAULT_THEME_PREFERENCE,
   THEME_FIELD,
   THEME_PREFERENCES,
   getThemeBackground,
   getThemeColorScheme,
-  normalizeAccentPreference,
   normalizeThemePreference,
   resolveEffectiveTheme,
 } from '../utils/themePreference';
 
-describe('theme and accent preferences', () => {
-  it('exposes OLED in the theme field and every accent as a select option', () => {
+describe('theme preferences', () => {
+  it('exposes the two light and two dark themes plus auto in the theme field', () => {
     const themeValues = THEME_FIELD.options.map((option) => option.value);
     expect(themeValues).toEqual(['light', 'sepia', 'dark', 'oled', 'auto']);
     expect(themeValues.toSorted()).toEqual([...THEME_PREFERENCES].toSorted());
-    expect(ACCENT_FIELD.options.map((option) => option.value)).toEqual([...ACCENT_PREFERENCES]);
-    expect(ACCENT_PREFERENCES).toContain(DEFAULT_ACCENT_PREFERENCE);
     expect(THEME_PREFERENCES).toContain(DEFAULT_THEME_PREFERENCE);
   });
 
@@ -52,8 +46,6 @@ describe('theme and accent preferences', () => {
     expect(normalizeThemePreference('neon')).toBe(DEFAULT_THEME_PREFERENCE);
     expect(normalizeThemePreference(null)).toBe(DEFAULT_THEME_PREFERENCE);
     expect(normalizeThemePreference('oled')).toBe('oled');
-    expect(normalizeAccentPreference('pink')).toBe(DEFAULT_ACCENT_PREFERENCE);
-    expect(normalizeAccentPreference(undefined)).toBe(DEFAULT_ACCENT_PREFERENCE);
-    expect(normalizeAccentPreference('violet')).toBe('violet');
+    expect(normalizeThemePreference('sepia')).toBe('sepia');
   });
 });

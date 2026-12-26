@@ -173,11 +173,14 @@ export const Header = forwardRef<HeaderHandle, HeaderProps>(
     useMountEffect(() => {
       applyThemePreference(getStoredThemePreference());
 
-      // The app has mounted with the stylesheet applied, so drop the pre-paint guard now.
-      // (Not in requestAnimationFrame: throttled/hidden tabs may never run it, leaving the
-      // inline theme-init colors to override later theme switches.)
-      document.documentElement.classList.remove('preload');
-      document.getElementById('theme-init')?.remove();
+      // Remove preload class and inline theme-init styles after the first paint now that the
+      // external CSS is loaded and React has mounted. Keeping the guard through the first
+      // frame prevents the startup theme/transition flash (toggling `preload` off before
+      // paint lets background/color transitions animate in from the browser defaults).
+      requestAnimationFrame(() => {
+        document.documentElement.classList.remove('preload');
+        document.getElementById('theme-init')?.remove();
+      });
     });
 
     useMountEffect(() => {

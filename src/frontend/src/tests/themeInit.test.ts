@@ -109,9 +109,9 @@ describe('theme-init pre-paint script', () => {
     const result = runThemeInit({ theme: 'sepia', prefersDark: true });
     expect(result.attributes).toEqual({ 'data-theme': 'sepia' });
     expect(result.colorScheme).toBe('light');
-    expect(result.metaThemeColor).toBe('#f7f3ec');
-    expect(result.styleText).toContain('background:#f7f3ec');
-    expect(result.styleText).toContain('color:#3a332b');
+    expect(result.metaThemeColor).toBe('#f1ece3');
+    expect(result.styleText).toContain('background:#f1ece3');
+    expect(result.styleText).toContain('color:#373029');
   });
 
   it('falls back to safe defaults for unknown stored values', () => {

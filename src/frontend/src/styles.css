@@ -136,22 +136,22 @@
     --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
   }
 
-  /* Sepia theme: warm ivory paper tones (subtle, not yellow) for comfortable daytime reading. */
+  /* Sepia theme: warm paper (slightly deeper than ivory, not yellow) for comfortable reading. */
   [data-theme='sepia'] {
     color-scheme: light;
 
-    --background-color: #f7f3ec;
-    --text-color: #3a332b;
-    --heading-color: #2b251f;
-    --card-background: #fdfbf7;
-    --border-color: #e3dbcd;
-    --input-background: #fffdf9;
-    --loading-overlay: rgba(43, 37, 31, 0.5);
-    --hover-surface: rgba(70, 55, 35, 0.06);
-    --hover-action: rgba(70, 55, 35, 0.1);
-    --hover-row: rgba(70, 55, 35, 0.08);
-    --scrollbar-thumb: rgba(70, 55, 35, 0.22);
-    --scrollbar-thumb-hover: rgba(70, 55, 35, 0.36);
+    --background-color: #f1ece3;
+    --text-color: #373029;
+    --heading-color: #2a241e;
+    --card-background: #fbf8f2;
+    --border-color: #ddd4c5;
+    --input-background: #fdfbf6;
+    --loading-overlay: rgba(42, 36, 30, 0.5);
+    --hover-surface: rgba(65, 50, 30, 0.06);
+    --hover-action: rgba(65, 50, 30, 0.1);
+    --hover-row: rgba(65, 50, 30, 0.08);
+    --scrollbar-thumb: rgba(65, 50, 30, 0.22);
+    --scrollbar-thumb-hover: rgba(65, 50, 30, 0.36);
   }
 
   /* Global scrollbar styling - thin, subtle, theme-aware */

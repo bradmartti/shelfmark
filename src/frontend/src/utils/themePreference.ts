@@ -11,7 +11,7 @@ export const THEME_PREFERENCES = ['auto', 'light', 'sepia', 'dark', 'oled'] as c
 
 const THEME_BACKGROUNDS: Record<EffectiveTheme, string> = {
   light: '#f8f8f8',
-  sepia: '#f7f3ec',
+  sepia: '#f1ece3',
   dark: '#121212',
   oled: '#000000',
 };

@@ -137,8 +137,8 @@
     --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
   }
 
-  /* Midnight theme: Hermes-inspired deep navy (#000120) with indigo cards, teal main
-     highlight (emerald ramp) and lavender secondary highlight (sky ramp). */
+  /* Midnight theme: Hermes-inspired deep navy (#000120) with indigo cards and bright
+     Hermes teal highlights across actions, settings and search modes. */
   [data-theme='midnight'] {
     color-scheme: dark;
     accent-color: var(--color-emerald-500);
@@ -156,31 +156,31 @@
     --scrollbar-thumb: rgba(255, 255, 255, 0.18);
     --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
 
-    /* Main highlight (actions / Universal): Hermes teal */
-    --color-emerald-50: #ecfbfc;
-    --color-emerald-100: #d3f4f6;
-    --color-emerald-200: #a9e8ec;
-    --color-emerald-300: #6fd0d6;
-    --color-emerald-400: #4bbcc6;
-    --color-emerald-500: #2fa3ae;
-    --color-emerald-600: #1f8692;
-    --color-emerald-700: #1b6d78;
-    --color-emerald-800: #1b5a64;
-    --color-emerald-900: #1a4a53;
-    --color-emerald-950: #0d2a31;
-
-    /* Secondary highlight (links / Direct): midnight lavender */
-    --color-sky-50: #f1efff;
-    --color-sky-100: #e4dfff;
-    --color-sky-200: #cdc4ff;
-    --color-sky-300: #b1a3fb;
-    --color-sky-400: #9888f5;
-    --color-sky-500: #826fe8;
-    --color-sky-600: #6d58d9;
-    --color-sky-700: #5b46ba;
-    --color-sky-800: #4b3a96;
-    --color-sky-900: #3f3278;
-    --color-sky-950: #26204d;
+    /* Bright Hermes teal highlights: shared by emerald (actions / Universal search)
+       and sky (settings controls / Direct search / links) so the whole UI matches the
+       Hermes Midnight accent. */
+    --color-emerald-50: #ebfcfd;
+    --color-emerald-100: #cff7fa;
+    --color-emerald-200: #a1eef3;
+    --color-emerald-300: #6fe4ec;
+    --color-emerald-400: #45d2dd;
+    --color-emerald-500: #22b9c7;
+    --color-emerald-600: #0f9bab;
+    --color-emerald-700: #117e8c;
+    --color-emerald-800: #156873;
+    --color-emerald-900: #16555f;
+    --color-emerald-950: #092e34;
+    --color-sky-50: #ebfcfd;
+    --color-sky-100: #cff7fa;
+    --color-sky-200: #a1eef3;
+    --color-sky-300: #6fe4ec;
+    --color-sky-400: #45d2dd;
+    --color-sky-500: #22b9c7;
+    --color-sky-600: #0f9bab;
+    --color-sky-700: #117e8c;
+    --color-sky-800: #156873;
+    --color-sky-900: #16555f;
+    --color-sky-950: #092e34;
   }
 
   /* Sepia theme: warm paper (slightly deeper than ivory, not yellow) for comfortable reading. */

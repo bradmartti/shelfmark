@@ -695,12 +695,14 @@ export const Header = forwardRef<HeaderHandle, HeaderProps>(
                       className="shrink-0 cursor-pointer border-0 bg-transparent p-0 lg:hidden"
                       aria-label="Reset search"
                     >
-                      <img src={logoUrl} alt="" className="h-10 w-10" />
+                      <img src={logoUrl} alt="" width={40} height={40} className="h-10 w-10" />
                     </button>
                   ) : (
                     <img
                       src={logoUrl}
                       alt="Shelfmark logo"
+                      width={40}
+                      height={40}
                       className="h-10 w-10 shrink-0 lg:hidden"
                     />
                   ))}
@@ -719,12 +721,14 @@ export const Header = forwardRef<HeaderHandle, HeaderProps>(
                       className="hidden shrink-0 cursor-pointer border-0 bg-transparent p-0 lg:block"
                       aria-label="Reset search"
                     >
-                      <img src={logoUrl} alt="" className="h-12 w-12" />
+                      <img src={logoUrl} alt="" width={48} height={48} className="h-12 w-12" />
                     </button>
                   ) : (
                     <img
                       src={logoUrl}
                       alt="Shelfmark logo"
+                      width={48}
+                      height={48}
                       className="hidden h-12 w-12 shrink-0 lg:block"
                     />
                   ))}

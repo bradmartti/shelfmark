@@ -19,9 +19,12 @@ import {
   type SettingsValues,
 } from '../utils/settingsValues';
 import {
-  getStoredThemePreference,
-  setThemePreference,
+  ACCENT_FIELD,
   THEME_FIELD,
+  getStoredAccentPreference,
+  getStoredThemePreference,
+  setAccentPreference,
+  setThemePreference,
 } from '../utils/themePreference';
 import { useLatestCallback } from './useLatestCallback';
 import { useMountEffect } from './useMountEffect';
@@ -69,15 +72,20 @@ const hydrateSettingsResponse = (response: SettingsResponse): HydratedSettingsSt
     if (tab.name === 'general') {
       return {
         ...tab,
-        fields: [THEME_FIELD, ...tab.fields],
+        fields: [THEME_FIELD, ACCENT_FIELD, ...tab.fields],
       };
     }
     return tab;
   });
 
   const values = extractSettingsValues(tabs);
-  if (values.general && Object.prototype.hasOwnProperty.call(values.general, THEME_FIELD.key)) {
-    values.general[THEME_FIELD.key] = getStoredThemePreference();
+  if (values.general) {
+    if (Object.prototype.hasOwnProperty.call(values.general, THEME_FIELD.key)) {
+      values.general[THEME_FIELD.key] = getStoredThemePreference();
+    }
+    if (Object.prototype.hasOwnProperty.call(values.general, ACCENT_FIELD.key)) {
+      values.general[ACCENT_FIELD.key] = getStoredAccentPreference();
+    }
   }
 
   return {
@@ -201,8 +209,13 @@ export function useSettings(): UseSettingsReturn {
 
   const updateValue = useCallback(
     (tabName: string, key: string, value: unknown) => {
-      if (key === THEME_FIELD.key && typeof value === 'string') {
+      if (typeof value === 'string' && key === THEME_FIELD.key) {
         setThemePreference(value);
+      } else if (typeof value === 'string' && key === ACCENT_FIELD.key) {
+        setAccentPreference(value);
+      }
+      // Appearance preferences are client-side only: applying them clears the dirty state.
+      if (typeof value === 'string' && (key === THEME_FIELD.key || key === ACCENT_FIELD.key)) {
         setOriginalValues((prev) => ({
           ...prev,
           [tabName]: {
@@ -270,7 +283,8 @@ export function useSettings(): UseSettingsReturn {
         if (tab) {
           for (const field of getValueBearingFields(tab.fields)) {
             if (field.fromEnv) continue; // Skip env-locked fields
-            if (field.key === THEME_FIELD.key) continue; // Skip client-side only theme field
+            // Skip client-side only appearance fields (stored in localStorage, not the server)
+            if (field.key === THEME_FIELD.key || field.key === ACCENT_FIELD.key) continue;
 
             const value = tabValues[field.key];
             const originalValue = originalTabValues[field.key];

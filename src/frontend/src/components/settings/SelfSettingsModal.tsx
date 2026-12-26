@@ -12,9 +12,12 @@ import {
   updateSelfUser,
 } from '../../services/api';
 import {
-  getStoredThemePreference,
-  setThemePreference,
+  ACCENT_FIELD,
   THEME_FIELD,
+  getStoredAccentPreference,
+  getStoredThemePreference,
+  setAccentPreference,
+  setThemePreference,
 } from '../../utils/themePreference';
 import { SelectField } from './fields';
 import { FieldWrapper } from './shared';
@@ -134,7 +137,8 @@ const SelfSettingsModalSession = ({
   const [editPasswordConfirm, setEditPasswordConfirm] = useState('');
   const [editCurrentPassword, setEditCurrentPassword] = useState('');
 
-  const [themeValue, setThemeValue] = useState(getStoredThemePreference());
+  const [themeValue, setThemeValue] = useState<string>(getStoredThemePreference());
+  const [accentValue, setAccentValue] = useState<string>(getStoredAccentPreference());
 
   const preferenceGroups = useMemo(
     () => [deliveryPreferences, searchPreferences, notificationPreferences, hardcoverPreferences],
@@ -378,6 +382,17 @@ const SelfSettingsModalSession = ({
                       onChange={(value) => {
                         setThemeValue(value);
                         setThemePreference(value);
+                      }}
+                    />
+                  </FieldWrapper>
+
+                  <FieldWrapper field={ACCENT_FIELD}>
+                    <SelectField
+                      field={ACCENT_FIELD}
+                      value={accentValue}
+                      onChange={(value) => {
+                        setAccentValue(value);
+                        setAccentPreference(value);
                       }}
                     />
                   </FieldWrapper>

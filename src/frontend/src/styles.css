@@ -4,7 +4,7 @@
 @source '../index.html';
 @source './**/*.{ts,tsx}';
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, [data-theme="oled"], [data-theme="oled"] *));
 
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
@@ -76,6 +76,7 @@
 
   :root {
     color-scheme: light;
+    accent-color: var(--color-sky-600);
 
     /* Light theme variables */
     --primary-color: oklch(44.3% 0.11 240.79);
@@ -115,6 +116,111 @@
     --hover-row: rgba(255, 255, 255, 0.08);
     --scrollbar-thumb: rgba(255, 255, 255, 0.15);
     --scrollbar-thumb-hover: rgba(255, 255, 255, 0.25);
+  }
+
+  /* OLED theme: true-black background with near-black surfaces and subtle hairline
+     borders — minimal, high-contrast and power-friendly on OLED screens. */
+  [data-theme='oled'] {
+    color-scheme: dark;
+
+    --background-color: #000000;
+    --text-color: #f2f2f2;
+    --heading-color: #ffffff;
+    --card-background: #0a0a0a;
+    --border-color: #262626;
+    --input-background: #0f0f0f;
+    --loading-overlay: rgba(0, 0, 0, 0.8);
+    --hover-surface: rgba(255, 255, 255, 0.06);
+    --hover-action: rgba(255, 255, 255, 0.1);
+    --hover-row: rgba(255, 255, 255, 0.07);
+    --scrollbar-thumb: rgba(255, 255, 255, 0.18);
+    --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
+  }
+
+  /* Accent palettes (keep values in sync with ACCENT_PREFERENCES in themePreference.ts).
+     The default `emerald` accent leaves Tailwind's stock emerald (actions) and sky
+     (links/selection) ramps untouched. Every other palette remaps both ramps onto the
+     chosen hue, so all existing accent utilities follow data-accent without
+     component-level overrides. */
+  html[data-accent='sky'] {
+    --accent-50: oklch(97.7% 0.013 236.62);
+    --accent-100: oklch(95.1% 0.026 236.824);
+    --accent-200: oklch(90.1% 0.058 230.902);
+    --accent-300: oklch(82.8% 0.111 230.318);
+    --accent-400: oklch(74.6% 0.16 232.661);
+    --accent-500: oklch(68.5% 0.169 237.323);
+    --accent-600: oklch(58.8% 0.158 241.966);
+    --accent-700: oklch(50% 0.134 242.749);
+    --accent-800: oklch(44.3% 0.11 240.79);
+    --accent-900: oklch(39.1% 0.09 240.876);
+    --accent-950: oklch(29.3% 0.066 243.157);
+  }
+
+  html[data-accent='violet'] {
+    --accent-50: oklch(96.9% 0.016 293.756);
+    --accent-100: oklch(94.3% 0.029 294.588);
+    --accent-200: oklch(89.4% 0.057 293.283);
+    --accent-300: oklch(81.1% 0.111 293.571);
+    --accent-400: oklch(70.2% 0.183 293.541);
+    --accent-500: oklch(60.6% 0.25 292.717);
+    --accent-600: oklch(54.1% 0.281 293.009);
+    --accent-700: oklch(49.1% 0.27 292.581);
+    --accent-800: oklch(43.2% 0.232 292.759);
+    --accent-900: oklch(38% 0.189 293.745);
+    --accent-950: oklch(28.3% 0.141 291.089);
+  }
+
+  html[data-accent='rose'] {
+    --accent-50: oklch(96.9% 0.015 12.422);
+    --accent-100: oklch(94.1% 0.03 12.58);
+    --accent-200: oklch(89.2% 0.058 10.001);
+    --accent-300: oklch(81% 0.117 11.638);
+    --accent-400: oklch(71.2% 0.194 13.428);
+    --accent-500: oklch(64.5% 0.246 16.439);
+    --accent-600: oklch(58.6% 0.253 17.585);
+    --accent-700: oklch(51.4% 0.222 16.935);
+    --accent-800: oklch(45.5% 0.188 13.697);
+    --accent-900: oklch(41% 0.159 10.272);
+    --accent-950: oklch(27.1% 0.105 12.094);
+  }
+
+  html[data-accent='teal'] {
+    --accent-50: oklch(98.4% 0.014 180.72);
+    --accent-100: oklch(95.3% 0.051 180.801);
+    --accent-200: oklch(91% 0.096 180.426);
+    --accent-300: oklch(85.5% 0.138 181.071);
+    --accent-400: oklch(77.7% 0.152 181.912);
+    --accent-500: oklch(70.4% 0.14 182.503);
+    --accent-600: oklch(60% 0.118 184.704);
+    --accent-700: oklch(51.1% 0.096 186.391);
+    --accent-800: oklch(43.7% 0.078 188.216);
+    --accent-900: oklch(38.6% 0.063 188.416);
+    --accent-950: oklch(27.7% 0.046 192.524);
+  }
+
+  html[data-accent]:not([data-accent='emerald']) {
+    --color-emerald-50: var(--accent-50);
+    --color-emerald-100: var(--accent-100);
+    --color-emerald-200: var(--accent-200);
+    --color-emerald-300: var(--accent-300);
+    --color-emerald-400: var(--accent-400);
+    --color-emerald-500: var(--accent-500);
+    --color-emerald-600: var(--accent-600);
+    --color-emerald-700: var(--accent-700);
+    --color-emerald-800: var(--accent-800);
+    --color-emerald-900: var(--accent-900);
+    --color-emerald-950: var(--accent-950);
+    --color-sky-50: var(--accent-50);
+    --color-sky-100: var(--accent-100);
+    --color-sky-200: var(--accent-200);
+    --color-sky-300: var(--accent-300);
+    --color-sky-400: var(--accent-400);
+    --color-sky-500: var(--accent-500);
+    --color-sky-600: var(--accent-600);
+    --color-sky-700: var(--accent-700);
+    --color-sky-800: var(--accent-800);
+    --color-sky-900: var(--accent-900);
+    --color-sky-950: var(--accent-950);
   }
 
   /* Global scrollbar styling - thin, subtle, theme-aware */

@@ -13,6 +13,14 @@ import type { ActivityStatusCounts } from '../utils/activityBadge';
 import { getActivityBadgeState } from '../utils/activityBadge';
 import { withBasePath } from '../utils/basePath';
 import { isRecord } from '../utils/objectHelpers';
+import {
+  ACCENT_PREFERENCE_KEY,
+  THEME_PREFERENCE_KEY,
+  applyAccentPreference,
+  applyThemePreference,
+  getStoredAccentPreference,
+  getStoredThemePreference,
+} from '../utils/themePreference';
 import { DropdownList } from './DropdownList';
 import type { SearchBarHandle } from './SearchBar';
 import { SearchBar } from './SearchBar';
@@ -69,16 +77,6 @@ interface HeaderProps {
   onQueryTargetChange?: (target: string) => void;
   activeQueryField?: MetadataSearchField | null;
 }
-
-const applyTheme = (preference: string): void => {
-  let effective = preference;
-  if (preference === 'auto') {
-    effective = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-
-  document.documentElement.setAttribute('data-theme', effective);
-  document.documentElement.style.colorScheme = effective;
-};
 
 const DEFAULT_STATUS_COUNTS: ActivityStatusCounts = {
   ongoing: 0,
@@ -176,8 +174,8 @@ export const Header = forwardRef<HeaderHandle, HeaderProps>(
     const dropdownPanelWidthClass = 'w-48';
 
     useMountEffect(() => {
-      const saved = localStorage.getItem('preferred-theme') || 'auto';
-      applyTheme(saved);
+      applyThemePreference(getStoredThemePreference());
+      applyAccentPreference(getStoredAccentPreference());
 
       // Remove preload class and inline theme-init styles now that the
       // external CSS is loaded and React has mounted.
@@ -189,15 +187,28 @@ export const Header = forwardRef<HeaderHandle, HeaderProps>(
 
     useMountEffect(() => {
       const mq = window.matchMedia('(prefers-color-scheme: dark)');
-      const handler = (e: MediaQueryListEvent) => {
-        if (localStorage.getItem('preferred-theme') === 'auto') {
-          const effective = e.matches ? 'dark' : 'light';
-          document.documentElement.setAttribute('data-theme', effective);
-          document.documentElement.style.colorScheme = effective;
+      const handler = () => {
+        if (getStoredThemePreference() === 'auto') {
+          applyThemePreference('auto');
         }
       };
       mq.addEventListener('change', handler);
-      return () => mq.removeEventListener('change', handler);
+
+      // Keep other open tabs in sync when theme or accent changes.
+      const onStorage = (event: StorageEvent) => {
+        if (event.key === THEME_PREFERENCE_KEY || event.key === null) {
+          applyThemePreference(getStoredThemePreference());
+        }
+        if (event.key === ACCENT_PREFERENCE_KEY || event.key === null) {
+          applyAccentPreference(getStoredAccentPreference());
+        }
+      };
+      window.addEventListener('storage', onStorage);
+
+      return () => {
+        mq.removeEventListener('change', handler);
+        window.removeEventListener('storage', onStorage);
+      };
     });
 
     // Helper function to close dropdown with animation

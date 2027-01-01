@@ -77,6 +77,16 @@ class LibraryUnavailableError(RuntimeError):
     """An enabled library could not be read and there is no earlier index to fall back on."""
 
 
+def clear_provider_cache(provider_name: str) -> None:
+    """Drop one provider's cached library index so the next check reads fresh entries."""
+    slot = _slot(provider_name)
+    with _lock:
+        slot.entries = None
+        slot.fetched_at = 0.0
+        slot.fingerprint = None
+        slot.failed_at = None
+
+
 def _entries_for(provider: LibraryProvider, *, strict: bool = False) -> list[LibraryEntry]:
     """Cached entries for one provider, re-indexed past the TTL or when the library changed.
 

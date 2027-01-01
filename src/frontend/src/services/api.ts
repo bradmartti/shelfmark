@@ -635,6 +635,34 @@ export const clearActivityHistory = async (): Promise<void> => {
   await fetchJSON(API.activityHistory, { method: 'DELETE' });
 };
 
+export interface LibraryFileItem {
+  id: string;
+  libraryId: string;
+  libraryName: string;
+  title: string;
+  author: string;
+  kinds: Array<'ebook' | 'audiobook'>;
+  format: string;
+  path: string;
+  relPath: string;
+  size: number;
+  duration: number;
+  missing: boolean;
+  invalid: boolean;
+  addedAt: number;
+}
+
+export const getLibraryFiles = async (): Promise<LibraryFileItem[]> => {
+  const result = await fetchJSON<{ items: LibraryFileItem[] }>(`${API_BASE}/admin/library/files`);
+  return Array.isArray(result.items) ? result.items : [];
+};
+
+export const deleteLibraryFile = async (id: string): Promise<void> => {
+  await fetchJSON(`${API_BASE}/admin/library/files/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  });
+};
+
 export const cancelDownload = async (id: string): Promise<void> => {
   await fetchJSON(`${API.cancelDownload}/${encodeURIComponent(id)}/cancel`, { method: 'DELETE' });
 };

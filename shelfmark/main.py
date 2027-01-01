@@ -196,6 +196,7 @@ try:
     download_history_service = DownloadHistoryService(_user_db_path)
     activity_view_state_service = ActivityViewStateService(_user_db_path)
     import_module("shelfmark.config.users_settings")
+    import_module("shelfmark.config.library_files_settings")
     from shelfmark.core.admin_routes import register_admin_routes
     from shelfmark.core.oidc_routes import register_oidc_routes
     from shelfmark.core.self_user_routes import (

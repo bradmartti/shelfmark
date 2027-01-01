@@ -1,5 +1,7 @@
 import type { ComponentType, ReactNode } from 'react';
 
+import { LibraryFilesField } from './LibraryFilesField';
+
 import { NamingTemplateField } from './NamingTemplateField';
 import { OidcAdminHint } from './OidcAdminHint';
 import { OidcEnvInfo } from './OidcEnvInfo';
@@ -27,6 +29,9 @@ function isSaveHandler(value: unknown): value is () => void | Promise<void> {
 }
 
 const CUSTOM_FIELD_DEFINITIONS: Record<string, CustomFieldDefinition> = {
+  library_files: {
+    renderer: LibraryFilesField,
+  },
   users_management: {
     renderer: UsersManagementField,
     getLayout: ({ uiState }) => {
